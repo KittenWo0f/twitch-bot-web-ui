@@ -236,6 +236,35 @@ body {
 .btn-primary:active:not(:disabled) { transform: scale(0.97); }
 .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
 
+/* ── Tabs ────────────────────────────────────── */
+.tabs-row { display: flex; gap: 8px; }
+
+.tab-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-mid);
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.tab-btn:hover {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--purple);
+}
+.tab-btn--active {
+  background: var(--purple);
+  color: #fff;
+  border-color: var(--purple);
+}
+.tab-btn--active:hover {
+  background: var(--purple-d);
+  border-color: var(--purple-d);
+}
+
 /* ── Error ───────────────────────────────────── */
 .error-banner {
   background: rgba(235,4,0,0.1);

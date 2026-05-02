@@ -82,4 +82,62 @@ async function searchUsers(req, res, next) {
   }
 }
 
-module.exports = { summary, byDay, byHour, messages, searchUsers };
+function validateChannel(query, res) {
+  const { channel } = query;
+  if (!channel) {
+    res.status(400).json({ error: 'channel is required' });
+    return false;
+  }
+  return true;
+}
+
+async function channelSummary(req, res, next) {
+  try {
+    if (!validateChannel(req.query, res)) return;
+    const { from, to } = getDateRange(req.query);
+    const data = await svc.getChannelSummary(req.query.channel, from, to);
+    res.json({ data, from, to });
+  } catch (err) {
+    logger.error('channelSummary error', { err: err.message });
+    next(err);
+  }
+}
+
+async function channelByDay(req, res, next) {
+  try {
+    if (!validateChannel(req.query, res)) return;
+    const { from, to } = getDateRange(req.query);
+    const data = await svc.getChannelByDay(req.query.channel, from, to);
+    res.json({ data, from, to });
+  } catch (err) {
+    logger.error('channelByDay error', { err: err.message });
+    next(err);
+  }
+}
+
+async function channelByHour(req, res, next) {
+  try {
+    if (!validateChannel(req.query, res)) return;
+    const { from, to } = getDateRange(req.query);
+    const data = await svc.getChannelByHour(req.query.channel, from, to);
+    res.json({ data, from, to });
+  } catch (err) {
+    logger.error('channelByHour error', { err: err.message });
+    next(err);
+  }
+}
+
+async function channelTopUsers(req, res, next) {
+  try {
+    if (!validateChannel(req.query, res)) return;
+    const { from, to } = getDateRange(req.query);
+    const limit = parseInt(req.query.limit, 10) || 10;
+    const data = await svc.getTopUsers(req.query.channel, from, to, limit);
+    res.json({ data, from, to });
+  } catch (err) {
+    logger.error('channelTopUsers error', { err: err.message });
+    next(err);
+  }
+}
+
+module.exports = { summary, byDay, byHour, messages, searchUsers, channelSummary, channelByDay, channelByHour, channelTopUsers };
