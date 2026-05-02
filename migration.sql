@@ -18,5 +18,8 @@ CREATE INDEX IF NOT EXISTS idx_messages_channel_author_time
 CREATE INDEX IF NOT EXISTS idx_messages_timestamp
   ON messages (timestamp);
 
+CREATE INDEX IF NOT EXISTS idx_messages_channel_time
+  ON messages (channel_id, timestamp);
+
 CREATE INDEX IF NOT EXISTS idx_users_name
   ON users (name);

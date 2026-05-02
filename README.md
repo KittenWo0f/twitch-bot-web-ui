@@ -51,16 +51,20 @@ npm start
 
 ## API
 
-| Метод | Путь                     | Описание                      |
-|-------|--------------------------|-------------------------------|
-| GET   | /api/activity/summary    | Сводная статистика            |
-| GET   | /api/activity/by-day     | Активность по дням            |
-| GET   | /api/activity/by-hour    | Активность по часам           |
-| GET   | /api/activity/messages   | Список сообщений (пагинация)  |
-| GET   | /api/users/search?q=     | Поиск пользователей           |
-| GET   | /api/health              | Проверка доступности          |
+| Метод | Путь                          | Описание                           |
+|-------|-------------------------------|------------------------------------|
+| GET   | /api/activity/summary         | Сводная статистика (по пользователю) |
+| GET   | /api/activity/by-day          | Активность по дням (по пользователю) |
+| GET   | /api/activity/by-hour         | Активность по часам (по пользователю) |
+| GET   | /api/activity/messages        | Список сообщений (пагинация, по пользователю) |
+| GET   | /api/activity/channel/summary | Сводная статистика канала           |
+| GET   | /api/activity/channel/by-day  | Активность канала по дням           |
+| GET   | /api/activity/channel/by-hour | Активность канала по часам          |
+| GET   | /api/activity/channel/top-users | Топ пользователей канала          |
+| GET   | /api/users/search?q=          | Поиск пользователей                 |
+| GET   | /api/health                   | Проверка доступности                |
 
-### Query-параметры (activity endpoints)
+### Query-параметры (user-specific endpoints: `/api/activity/*`)
 
 | Параметр  | Обязателен | Описание             |
 |-----------|-----------|----------------------|
@@ -70,6 +74,15 @@ npm start
 | `to`      | ❌        | Дата по (YYYY-MM-DD), по умолчанию сегодня |
 | `page`    | ❌        | Страница (только /messages) |
 | `limit`   | ❌        | Строк на странице (только /messages) |
+
+### Query-параметры (channel-wide endpoints: `/api/activity/channel/*`)
+
+| Параметр  | Обязателен | Описание             |
+|-----------|-----------|----------------------|
+| `channel` | ✅        | Имя стримера-канала  |
+| `from`    | ❌        | Дата с (YYYY-MM-DD), по умолчанию -30 дней |
+| `to`      | ❌        | Дата по (YYYY-MM-DD), по умолчанию сегодня |
+| `limit`   | ❌        | Количество топ-пользователей (только /top-users, по умолчанию 10) |
 
 ## Расширение
 
