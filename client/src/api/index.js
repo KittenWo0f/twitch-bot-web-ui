@@ -16,3 +16,16 @@ export const getByHour = (params) =>
 
 export const getMessages = (params) =>
   api.get('/activity/messages', { params }).then((r) => r.data);
+
+// Channel analytics (no user required)
+export const getChannelSummary = (params) =>
+  api.get('/activity/channel/summary', { params }).then((r) => r.data);
+
+export const getChannelByDay = (params) =>
+  api.get('/activity/channel/by-day', { params }).then((r) => r.data);
+
+export const getChannelByHour = (params) =>
+  api.get('/activity/channel/by-hour', { params }).then((r) => r.data);
+
+export const getChannelTopUsers = (params) =>
+  api.get('/activity/channel/top-users', { params }).then((r) => r.data);
